@@ -13,7 +13,7 @@ const EMPTY = {
   language: () => ({ kind: 'language', id: '', name: '', by: '', lines: {} }),
 };
 
-let kind = 'enemy', it = null, frame = 0, tool = 'draw', letter = 'k', mirror = false, past = [], level = 1;
+let loading = false, kind = 'enemy', it = null, frame = 0, tool = 'draw', letter = 'k', mirror = false, past = [], level = 1;
 const store = {
   get(k) { try { return localStorage.getItem('workshop.' + k); } catch { return null; } },
   set(k, v) { try { localStorage.setItem('workshop.' + k, v); } catch { /* private window: the draft is only kept while the page is open */ } },
@@ -244,7 +244,7 @@ function changed(save = true) {
   if (list.length) box.append(el('ul', {}, ...list.map(text => el('li', {}, text)))); else box.textContent = known ? 'Ready. This changes a file that is already there.' : 'Ready to send.';
   $('send').disabled = $('copy').disabled = list.length > 0;
   if (kind !== 'language') { drawLights(); putYard(check({ ...o, by: 'x' }, kind, TOOLS).length === 0); }
-  if (save) store.set('draft.' + kind, JSON.stringify(it));
+  if (save && !loading) store.set('draft.' + kind, JSON.stringify(it)); // an example you only look at does not replace your draft
 }
 function refresh() {
   frame = kind === 'enemy' ? Math.min(frame, it.walk.length - 1) : 0;
@@ -275,8 +275,10 @@ function load(o) {
   it = o; frame = 0; level = 1; past = []; letter = kind === 'language' ? '' : Object.keys(pal())[0];
   $('maker').hidden = kind === 'language';
   $('words').hidden = kind !== 'language';
-  if (kind === 'language') { drawWords(); changed(); } else { yard.reset(); refresh(); }
+  loading = true;
+  try { if (kind === 'language') { drawWords(); changed(); } else { yard.reset(); refresh(); } } finally { loading = false; }
 }
+function lastDraft() { try { return JSON.parse(store.get('draft.' + kind)); } catch { return null; } } // a broken draft counts as none
 function choose(k) {
   kind = k;
   yard.stop();
@@ -285,13 +287,12 @@ function choose(k) {
   const list = BASE[FOLDER[k]], s = $('from');
   s.textContent = '';
   s.append(el('option', { value: '', textContent: 'Your last draft' }), ...list.map(o => el('option', { value: o.id, textContent: o.name })));
-  let draft = null;
-  try { draft = JSON.parse(store.get('draft.' + k)); } catch { /* a broken draft counts as none */ }
+  const draft = lastDraft();
   if (!draft && k !== 'language' && list[0]) s.value = list[0].id;
   try { load(draft || (k === 'language' ? EMPTY.language() : copyOf(list[0] || EMPTY[k]()))); } catch { load(EMPTY[k]()); }
   store.set('kind', k);
 }
-$('from').onchange = () => { const o = BASE[FOLDER[kind]].find(v => v.id === $('from').value); if (o) load(copyOf(o)); };
+$('from').onchange = () => { const id = $('from').value, o = id ? BASE[FOLDER[kind]].find(v => v.id === id) : lastDraft() || EMPTY[kind](); if (o) load(copyOf(o)); };
 $('fresh').onclick = () => { $('from').value = ''; load(EMPTY[kind]()); };
 for (const b of document.querySelectorAll('[data-kind]')) b.onclick = () => choose(b.dataset.kind);
 choose(FOLDER[store.get('kind')] ? store.get('kind') : 'enemy');

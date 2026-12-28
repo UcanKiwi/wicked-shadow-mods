@@ -20,9 +20,19 @@ Not sure where to start? Look for [good first issues](https://github.com/UcanKiw
 ## What happens with your work
 
 - A person looks at every pull request and answers.
-- What gets merged goes into the community pack of the game. Players can turn the pack on in the settings.
+- Merged enemies and cards go into the community pack of the game. Players can turn the pack on in the settings.
+- Merged translations go straight into the game, for everybody.
 - Your GitHub name stands in your file and in the credits.
-- Nights with the community pack do not count for the world ranking, so nobody has to worry about balance there.
+- Nights with the community pack do not count for records, goals or the world ranking, so your card may be a little wild.
+
+## How it gets into the game
+
+1. You press *Send to GitHub*. That opens a pull request.
+2. A check runs, and a person plays what you made. You get an answer there. The first time, the check may wait until the owner has started it.
+3. When it is merged, your work is in the Workshop a few minutes later.
+4. It comes into the game with the next update. For enemies and cards, turn on **Settings, Community pack**.
+
+Know somebody who would like this? [SHARE.md](SHARE.md) has the links and a short text to send.
 
 ## On your own computer
 

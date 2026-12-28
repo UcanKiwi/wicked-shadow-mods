@@ -6,7 +6,7 @@ if (problems.length) {
   for (const [where, text] of problems) console.error(`  ✗ ${where}: ${text}`);
   process.exit(1);
 }
-const people = {};
+const people = Object.create(null);
 for (const [folder, list] of Object.entries(pack)) for (const o of list) for (const p of [].concat(o.by)) (people[p] ||= []).push(folder === 'languages' ? `${o.name} translation` : o.name);
 pack.english = english;
 pack.people = people;

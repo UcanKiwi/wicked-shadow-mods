@@ -26,7 +26,7 @@ function checkPal(pal, say) {
   if (!pal || typeof pal !== 'object' || Array.isArray(pal)) { say('pal is missing. It gives every letter a colour'); return {}; }
   for (const [k, v] of Object.entries(pal)) {
     if ([...k].length !== 1 || k === '.') say(`"${k}" in pal has to be one letter, and not a dot`);
-    if (!COLOR.test(v)) say(`the colour ${v} in pal has to look like #a57bff`);
+    if (typeof v !== 'string' || !COLOR.test(v)) say(`the colour ${v} in pal has to look like #a57bff`);
   }
   if (Object.keys(pal).length > 16) say('16 colours are the most');
   return pal;
@@ -42,7 +42,7 @@ const checkEnemy = (o, tools, say) => {
   const known = ['kind', 'id', 'name', 'by', 'text', 'hp', 'speed', 'hurt', 'size', 'xp', 'from', 'often', 'flies', 'moves', 'pal', 'glow', 'fps', 'walk'];
   for (const k in o) if (!known.includes(k)) say(`"${k}" is not a field the game knows`);
   for (const k of Object.keys(LIMITS)) if (k !== 'flies' || k in o) checkNumber(o, k, say);
-  if (!Object.hasOwn(tools.MOVES, o.moves)) say(`moves has to be one of: ${Object.keys(tools.MOVES).join(', ')}`);
+  if (typeof o.moves !== 'string' || !Object.hasOwn(tools.MOVES, o.moves)) say(`moves has to be one of: ${Object.keys(tools.MOVES).join(', ')}`);
   if (o.speed > 60 && o.hp > 12) say('fast and tough at once is no fun: with speed over 60, hp can be 12 at most');
   if (o.hurt === 2 && o.speed > 40) say('an enemy that takes 2 hearts has to be slow: speed 40 at most');
   const pal = checkPal(o.pal, say);
@@ -60,12 +60,15 @@ const checkCard = (o, tools, say) => {
   for (const k in o) if (!known.includes(k)) say(`"${k}" is not a field the game knows`);
   const max = Number.isInteger(o.max) && o.max >= 1 && o.max <= 6 ? o.max : 1;
   if (max !== o.max) say('max has to be a whole number from 1 to 6');
-  if (!COLOR.test(o.color)) say('color has to look like #a57bff');
+  if (typeof o.color !== 'string' || !COLOR.test(o.color)) say('color has to look like #a57bff');
   const pal = checkPal(o.icon?.pal, say);
   checkPicture('icon', [o.icon?.rows], pal, [12, 24], say);
   if (typeof o.text === 'string') for (const [, f] of o.text.matchAll(/\{([^}]*)\}/g)) if (Number.isNaN(tools.amount(f, 1))) say(`{${f}} in text is not a number like {6n} or {30-4n}`);
   if (!Array.isArray(o.powers) || o.powers.length < 1 || o.powers.length > 2) return say('a card needs one or two powers');
   o.powers.forEach((p, i) => {
+    if (!p || typeof p !== 'object' || Array.isArray(p)) return say(`power ${i + 1} is not written right`);
+    for (const k in p) if (!(p.what !== undefined ? ['what', 'percent'] : ['when', 'every', 'do', 'size', 'strength']).includes(k)) say(`power ${i + 1}: "${k}" does not belong here`);
+    for (const k of ['what', 'when', 'do']) if (p[k] !== undefined && typeof p[k] !== 'string') return say(`power ${i + 1}: ${k} has to be a word`);
     const at = `power ${i + 1}`, ends = v => [tools.amount(v, 1), tools.amount(v, max)];
     if (p.what !== undefined) {
       const s = Object.hasOwn(tools.STATS, p.what) && tools.STATS[p.what];
@@ -91,16 +94,16 @@ const checkCard = (o, tools, say) => {
 };
 
 const checkLanguage = (o, tools, say) => {
-  if (!/^[a-z]{2,3}$/.test(o.id || '')) say('id has to be the short code of the language, like pl or de');
+  if (typeof o.id !== 'string' || !/^[a-z]{2,3}$/.test(o.id)) say('id has to be the short code of the language, like pl or de');
   if (!o.lines || typeof o.lines !== 'object') return say('lines is missing');
   const english = new Set(tools.english);
   for (const [en, own] of Object.entries(o.lines)) {
     if (!english.has(en)) say(`"${en.slice(0, 50)}" is not a line of english.json`);
     if (typeof own !== 'string') say(`the translation of "${en.slice(0, 50)}" is not a text`);
-    else if (/[<>`\n]|\$\{/.test(own)) say(`the translation of "${en.slice(0, 50)}" has a sign that is not allowed (< > \` or a new line)`);
+    else if (/[<>`\\\r\n]|\$\{/.test(own)) say(`the translation of "${en.slice(0, 50)}" has a sign that is not allowed (< > \` or a new line)`);
     else if (own.length > en.length * 3 + 25) say(`the translation of "${en.slice(0, 50)}" is very long and will not fit`);
   }
-  const done = tools.english.filter(en => o.lines[en]?.trim()).length;
+  const done = tools.english.filter(en => typeof o.lines[en] === 'string' && o.lines[en].trim()).length;
   if (done < tools.english.length * 0.5) say(`only ${done} of ${tools.english.length} lines are translated. At least half are needed`);
 };
 
@@ -109,13 +112,13 @@ function check(o, kind, tools) {
   if (!o || typeof o !== 'object' || Array.isArray(o)) return ['this is not a card, an enemy or a language'];
   if (o.kind !== kind) say(`kind has to be "${kind}"`);
   const people = [].concat(o.by ?? []);
-  if (!people.length || !people.every(p => PERSON.test(p))) say('by has to be your GitHub name, so that you get the credit');
+  if (!people.length || !people.every(p => typeof p === 'string' && PERSON.test(p))) say('your GitHub name is missing or not right (the field "by"). You need it to get the credit');
   if (kind === 'language') {
-    if (typeof o.name !== 'string' || !o.name || o.name.length > 24) say('name has to be the name of the language, in that language');
+    if (typeof o.name !== 'string' || !o.name || o.name.length > 24 || /[<>`\\*\/\r\n$]/.test(o.name)) say('name has to be the name of the language, in that language');
     checkLanguage(o, tools, say);
     return problems;
   }
-  if (!ID.test(o.id || '') || o.id.length > 24) say('id has to be small letters with dashes, like ash-mouse, 24 at most');
+  if (typeof o.id !== 'string' || !ID.test(o.id) || o.id.length > 24) say('the name needs English letters, because the file is called after it. The id has to look like ash-mouse, 24 letters at most');
   if (typeof o.name !== 'string' || o.name.length < 3 || o.name.length > 22) say('name has to have 3 to 22 letters');
   if (typeof o.text !== 'string' || o.text.length < 10 || o.text.length > 110) say('text has to have 10 to 110 letters');
   for (const k of ['name', 'text']) if (/[<>`]/.test(o[k] || '')) say(`${k} has a sign that is not allowed: < > or \``);

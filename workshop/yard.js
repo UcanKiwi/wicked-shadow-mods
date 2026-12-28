@@ -61,7 +61,7 @@ function makeYard(view) {
     f.gone = true;
     kills++;
     world.sparks(f.x, f.y, Math.min(4, f.o.xp));
-    powers.kill({ x: f.x, y: f.y });
+    powers.kill({ x: me.x, y: me.y });
   }
   function reset() {
     me = { x: 0, y: 0, face: 1, safe: 0 };

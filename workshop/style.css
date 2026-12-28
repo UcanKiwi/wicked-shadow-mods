@@ -10,6 +10,7 @@ body { margin: 0; background: var(--night); color: var(--ink); font: 16px/1.5 'T
 header { display: flex; flex-wrap: wrap; gap: 16px 40px; align-items: end; justify-content: space-between; padding: 26px clamp(16px, 4vw, 48px) 0; border-bottom: 2px solid var(--edge); }
 h1 { font: 400 44px/1 var(--pixel); margin: 0; color: #fff0cf; }
 h2 { font: 400 26px/1 var(--pixel); margin: 26px 0 10px; color: #fff0cf; }
+a { color: var(--lamp); }
 header p { margin: 6px 0 20px; color: var(--soft); max-width: 60ch; }
 nav { display: flex; }
 nav button { font: 400 27px/1 var(--pixel); background: none; color: var(--soft); border: 0; border-bottom: 4px solid transparent; margin-bottom: -2px; padding: 10px 20px 12px; }
