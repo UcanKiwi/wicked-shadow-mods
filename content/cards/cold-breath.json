@@ -1,0 +1,43 @@
+{
+  "kind": "card",
+  "id": "cold-breath",
+  "name": "Cold breath",
+  "by": "UcanKiwi",
+  "text": "Every {38-4n} kills you breathe out, and everybody near you freezes",
+  "max": 5,
+  "powers": [
+    {
+      "when": "kills",
+      "every": "38-4n",
+      "do": "chill",
+      "size": "40+8n",
+      "strength": "1+0.3n"
+    }
+  ],
+  "color": "#2456d6",
+  "icon": {
+    "pal": {
+      "k": "#0b0814",
+      "w": "#eafaff",
+      "c": "#7cc8f4"
+    },
+    "rows": [
+      ".......kkk.......",
+      ".k....kwkwk....k.",
+      "kwk..kkwcwkk..kwk",
+      ".kwk.kwwcwwk.kwk.",
+      "..kwkkkwcwkkkwk..",
+      "...kwkkwcwkkwk...",
+      ".kkkkwkwcwkwkkkk.",
+      "kwwwwwwwkwwwwwwwk",
+      ".ckccccckccccckc.",
+      ".kkkkwkwcwkwkkkk.",
+      "...kwkkwcwkkwk...",
+      "..kwkkkwcwkkkwk..",
+      ".kwk.kwwcwwk.kwk.",
+      "kwk..kkwcwkk..kwk",
+      ".k....kwkwk....k.",
+      ".......kkk......."
+    ]
+  }
+}

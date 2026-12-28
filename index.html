@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wicked Shadow Workshop</title>
+<meta name="description" content="Paint an enemy, invent a card or translate the menu for Wicked Shadow. No tools needed.">
+<link rel="stylesheet" href="workshop/style.css">
+</head>
+<body>
+<header>
+  <div>
+    <h1>Wicked Shadow Workshop</h1>
+    <p>Make an enemy, a card or a translation. Try it here, then send it to the game.</p>
+  </div>
+  <nav role="tablist" aria-label="What do you want to make?">
+    <button role="tab" id="tab-enemy" data-kind="enemy">Enemy</button>
+    <button role="tab" id="tab-card" data-kind="card">Card</button>
+    <button role="tab" id="tab-language" data-kind="language">Language</button>
+  </nav>
+</header>
+
+<main>
+  <div class="start">
+    <label>Start from <select id="from"></select></label>
+    <button id="fresh" class="quiet">Start empty</button>
+  </div>
+
+  <div id="maker">
+    <section id="paint" aria-label="Picture">
+      <div class="canvasbox"><canvas id="grid" aria-label="Pixel picture. Draw with the mouse or a finger"></canvas></div>
+      <div class="tools" id="tools">
+        <button data-tool="draw">Draw</button>
+        <button data-tool="erase">Erase</button>
+        <button data-tool="fill">Fill</button>
+        <button data-tool="pick">Pick colour</button>
+        <button id="mirror" aria-pressed="false">Mirror</button>
+        <button id="undo">Undo</button>
+      </div>
+      <div id="pal" aria-label="Colours"></div>
+      <div id="frames" aria-label="Pictures of the walk"></div>
+      <div class="sizes">
+        <label>Wide <input id="wide" type="number"></label>
+        <label>High <input id="high" type="number"></label>
+      </div>
+    </section>
+    <section id="form" aria-label="Details"></section>
+    <section id="look" aria-label="Try it">
+      <div id="lights"></div>
+      <div class="yard"><canvas id="yard" aria-label="Test yard. Move with the arrow keys or WASD, or hold the mouse button"></canvas><button id="go" class="main">Try it</button></div>
+      <p id="yardnote">Stand near a lamp so that your shadow falls on them. Move with WASD, or hold and drag.</p>
+      <div id="levels"></div>
+    </section>
+  </div>
+
+  <div id="words" hidden></div>
+</main>
+
+<footer>
+  <div id="state" role="status"></div>
+  <div class="send">
+    <label>Your GitHub name <input id="by" autocomplete="off" spellcheck="false" maxlength="39"></label>
+    <button id="copy" class="quiet">Copy file</button>
+    <button id="send" class="main">Send to GitHub</button>
+  </div>
+</footer>
+
+<script src="engine/moves.js"></script>
+<script src="engine/powers.js"></script>
+<script src="engine/rules.js"></script>
+<script src="dist/pack.js"></script>
+<script src="workshop/yard.js"></script>
+<script src="workshop/app.js"></script>
+</body>
+</html>

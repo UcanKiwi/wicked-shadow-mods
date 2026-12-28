@@ -1,0 +1,43 @@
+{
+  "kind": "card",
+  "id": "moth-bell",
+  "name": "Moth bell",
+  "by": "UcanKiwi",
+  "text": "Every {16-2n} seconds a bell rings and pushes everybody away",
+  "max": 4,
+  "powers": [
+    {
+      "when": "seconds",
+      "every": "16-2n",
+      "do": "push",
+      "size": "50+10n",
+      "strength": "1.5+0.4n"
+    }
+  ],
+  "color": "#a8700a",
+  "icon": {
+    "pal": {
+      "k": "#0b0814",
+      "y": "#ffe08a",
+      "a": "#d99a2e",
+      "o": "#8a5310"
+    },
+    "rows": [
+      ".......kkk.......",
+      "......kaaak......",
+      ".......kkk.......",
+      ".....kkyyykk.....",
+      "....kyyyyyyyk....",
+      "....kyyaoayyk....",
+      "...kyyaaoaayyk...",
+      "...kyyaaoaayyk...",
+      "...kyyaaoaayyk...",
+      "..kyyaaoooaayyk..",
+      ".kyyaaaoooaaayyk.",
+      "kyyaaaaoooaaaayyk",
+      "kkkkkkkkkkkkkkkkk",
+      "......kaaak......",
+      ".......kkk......."
+    ]
+  }
+}

@@ -1,0 +1,76 @@
+{
+  "kind": "enemy",
+  "id": "ash-mouse",
+  "name": "Ash mouse",
+  "by": "UcanKiwi",
+  "text": "Sits still in the ash. Then it runs, and it never looks where.",
+  "hp": 2,
+  "speed": 44,
+  "hurt": 1,
+  "size": 6,
+  "xp": 1,
+  "from": 15,
+  "often": 2,
+  "moves": "rush",
+  "pal": {
+    "k": "#0b0814",
+    "l": "#b8a9b4",
+    "m": "#7d6f80",
+    "s": "#4d4257",
+    "p": "#d98a92",
+    "w": "#f6ead6",
+    "e": "#ffb13d"
+  },
+  "glow": "e",
+  "fps": 8,
+  "walk": [
+    [
+      ".......kk..kk..",
+      "......kllkkllk.",
+      "......klpkklpk.",
+      "...kkkkmmmmmmk.",
+      ".kkmmmmmmmmemkk",
+      "kmmmmmmmmmmmmmp",
+      "ksmmmsmmmmmwkk.",
+      "ksssmmssmmkwk..",
+      ".kkssssssskkk..",
+      "..kskk..kskk..."
+    ],
+    [
+      ".......kk..kk..",
+      "......kllkkllk.",
+      ".k....klpkklpk.",
+      "kskkkkkmmmmmmk.",
+      ".kkmmmmmmmmemkk",
+      "..kmmmmmmmmmmmp",
+      ".kmmmsmmmmmwkk.",
+      ".ksssmmssmmkwk.",
+      "..kkssssssskkk.",
+      "...kkks..kkks.."
+    ],
+    [
+      ".......kk..kk..",
+      "......kllkkllk.",
+      "kk....klpkklpk.",
+      "ksk.kkkmmmmmmk.",
+      ".kkkmmmmmmmemkk",
+      "..kmmmmmmmmmmmp",
+      ".kmmmsmmmmmwkk.",
+      ".ksssmmssmmkwk.",
+      ".kkkssssssskkk.",
+      ".ks.kk....kskk."
+    ],
+    [
+      ".......kk..kk..",
+      "......kllkkllk.",
+      ".k....klpkklpk.",
+      "kskkkkkmmmmmmk.",
+      ".kkmmmmmmmmemkk",
+      "..kmmmmmmmmmmmp",
+      ".kmmmsmmmmmwkk.",
+      ".ksssmmssmmkwk.",
+      "..kkssssssskkk.",
+      "...kkks..kkks.."
+    ]
+  ]
+}

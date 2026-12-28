@@ -1,0 +1,13 @@
+{
+  "name": "wicked-shadow-mods",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Cards, enemies and languages for Wicked Shadow, made by its players",
+  "license": "MIT",
+  "scripts": {
+    "start": "node tools/serve.js",
+    "test": "node tools/check.js",
+    "build": "node tools/build.js"
+  },
+  "engines": { "node": ">=18" }
+}

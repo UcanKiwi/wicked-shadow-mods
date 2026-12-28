@@ -1,0 +1,242 @@
+[
+  {
+    "title": "New enemy: Chimney crow",
+    "labels": [
+      "good first issue",
+      "enemy"
+    ],
+    "body": "**The idea:** A crow full of soot. It circles above you and comes lower.\n\n**How it could walk:** `circle, with `flies``\n\n**Look:** Black feathers, one glowing eye, wings open and closed\n\n**It is done when:** it has at least 3 pictures of flapping and you can tell it apart from the Ink eye in the dark\n\nPaint and test it in the Workshop, then press *Send to GitHub*. The idea is only a start. If you have a better one, take it."
+  },
+  {
+    "title": "New enemy: Broken doll",
+    "labels": [
+      "good first issue",
+      "enemy"
+    ],
+    "body": "**The idea:** A porcelain doll with a crack in its face that walks in crooked lines.\n\n**How it could walk:** `zigzag`\n\n**Look:** Pale face, glowing crack, torn dress\n\n**It is done when:** the walk looks broken: at least 4 pictures, no two the same\n\nPaint and test it in the Workshop, then press *Send to GitHub*. The idea is only a start. If you have a better one, take it."
+  },
+  {
+    "title": "New enemy: Snuffer",
+    "labels": [
+      "good first issue",
+      "enemy"
+    ],
+    "body": "**The idea:** A thin man with a long candle snuffer. He hates light.\n\n**How it could walk:** `prowl`\n\n**Look:** Tall and thin, up to 32 pixels high, a glowing ember on the snuffer\n\n**It is done when:** he is clearly dangerous in the dark and slow under a lamp\n\nPaint and test it in the Workshop, then press *Send to GitHub*. The idea is only a start. If you have a better one, take it."
+  },
+  {
+    "title": "New enemy: Puddle",
+    "labels": [
+      "good first issue",
+      "enemy"
+    ],
+    "body": "**The idea:** A puddle that is not a puddle. Slow, flat and very tough.\n\n**How it could walk:** `walk`\n\n**Look:** Flat and wide, two glowing eyes that look up\n\n**It is done when:** it takes a while to kill and is so slow that you can always walk away\n\nPaint and test it in the Workshop, then press *Send to GitHub*. The idea is only a start. If you have a better one, take it."
+  },
+  {
+    "title": "New enemy: Lost letter",
+    "labels": [
+      "good first issue",
+      "enemy"
+    ],
+    "body": "**The idea:** A letter nobody ever read. It blows across the street.\n\n**How it could walk:** `zigzag`\n\n**Look:** Folded paper with a glowing seal, turning in the wind\n\n**It is done when:** it has at least 4 pictures of turning and dies with one or two hits\n\nPaint and test it in the Workshop, then press *Send to GitHub*. The idea is only a start. If you have a better one, take it."
+  },
+  {
+    "title": "New enemy: Clock rat",
+    "labels": [
+      "good first issue",
+      "enemy"
+    ],
+    "body": "**The idea:** A rat with a clock key in its back. It winds up, then it goes.\n\n**How it could walk:** `rush`\n\n**Look:** Brass key that turns, glowing clock face\n\n**It is done when:** the key turns between the pictures, and players can see when it is about to run\n\nPaint and test it in the Workshop, then press *Send to GitHub*. The idea is only a start. If you have a better one, take it."
+  },
+  {
+    "title": "New enemy: Stray candle",
+    "labels": [
+      "good first issue",
+      "enemy"
+    ],
+    "body": "**The idea:** A candle that burned too long and learned to walk.\n\n**How it could walk:** `shy or walk`\n\n**Look:** Dripping wax, small legs, a flame that glows\n\n**It is done when:** the flame moves in every picture\n\nPaint and test it in the Workshop, then press *Send to GitHub*. The idea is only a start. If you have a better one, take it."
+  },
+  {
+    "title": "New enemy: Keyhole",
+    "labels": [
+      "good first issue",
+      "enemy"
+    ],
+    "body": "**The idea:** Somebody looks through it. Always.\n\n**How it could walk:** `circle`\n\n**Look:** A floating keyhole with an eye behind it, that blinks\n\n**It is done when:** it blinks at least once in its pictures\n\nPaint and test it in the Workshop, then press *Send to GitHub*. The idea is only a start. If you have a better one, take it."
+  },
+  {
+    "title": "New card: Moonlit path",
+    "labels": [
+      "good first issue",
+      "card"
+    ],
+    "body": "**The idea:** Every lamp you light leaves something good behind.\n\n**Power to try:** when `lamps`, do `sparks` or `light`\n\n**It is done when:** lighting a lamp feels like a small gift at every level\n\nThe Workshop has a painter for the icon and a yard to try every level. Change the numbers until it feels good."
+  },
+  {
+    "title": "New card: Glass heart",
+    "labels": [
+      "good first issue",
+      "card"
+    ],
+    "body": "**The idea:** Strong, but you pay for it.\n\n**Power to try:** `damage` up and `reach` or `speed` down\n\n**It is done when:** there is a real reason to take it and a real reason to leave it\n\nThe Workshop has a painter for the icon and a yard to try every level. Change the numbers until it feels good."
+  },
+  {
+    "title": "New card: Last breath",
+    "labels": [
+      "good first issue",
+      "card"
+    ],
+    "body": "**The idea:** When something hurts you, it gets pushed away.\n\n**Power to try:** when `hurt`, do `push` or `chill`\n\n**It is done when:** it helps a beginner without making hits harmless\n\nThe Workshop has a painter for the icon and a yard to try every level. Change the numbers until it feels good."
+  },
+  {
+    "title": "New card: Dust collector",
+    "labels": [
+      "good first issue",
+      "card"
+    ],
+    "body": "**The idea:** Sparks come to you from far away.\n\n**Power to try:** `pickup`, maybe with a small second power\n\n**It is done when:** level 1 is already worth it\n\nThe Workshop has a painter for the icon and a yard to try every level. Change the numbers until it feels good."
+  },
+  {
+    "title": "New card: Fuse",
+    "labels": [
+      "good first issue",
+      "card"
+    ],
+    "body": "**The idea:** A small explosion after many kills.\n\n**Power to try:** when `kills`, do `burst`\n\n**It is done when:** it is clearly stronger in a crowd than against one enemy\n\nThe Workshop has a painter for the icon and a yard to try every level. Change the numbers until it feels good."
+  },
+  {
+    "title": "New card: Night watch",
+    "labels": [
+      "good first issue",
+      "card"
+    ],
+    "body": "**The idea:** A lantern appears beside you from time to time.\n\n**Power to try:** when `seconds`, do `light`\n\n**It is done when:** it gives your shadow a new place to fight, but does not replace the lamps\n\nThe Workshop has a painter for the icon and a yard to try every level. Change the numbers until it feels good."
+  },
+  {
+    "title": "New card: Thick socks",
+    "labels": [
+      "good first issue",
+      "card"
+    ],
+    "body": "**The idea:** Quiet feet, short shadow.\n\n**Power to try:** `speed` up and `reach` down\n\n**It is done when:** it changes how you play, not only a number\n\nThe Workshop has a painter for the icon and a yard to try every level. Change the numbers until it feels good."
+  },
+  {
+    "title": "New language: Polish (Polski)",
+    "labels": [
+      "good first issue",
+      "language"
+    ],
+    "body": "The menu of the game has 114 lines. Translate them to Polish in the Workshop (tab *Language*, *Start empty*, code `pl`).\n\nFor native or very good speakers, please. Machine translations are not merged, because players notice.\n\n**It is done when:** at least 57 lines are translated and it sounds like a person. All 114 is even better. Two people can share this one: say here which half you take."
+  },
+  {
+    "title": "New language: German (Deutsch)",
+    "labels": [
+      "good first issue",
+      "language"
+    ],
+    "body": "The menu of the game has 114 lines. Translate them to German in the Workshop (tab *Language*, *Start empty*, code `de`).\n\nFor native or very good speakers, please. Machine translations are not merged, because players notice.\n\nGerman words are long. Please keep the buttons short.\n\n**It is done when:** at least 57 lines are translated and it sounds like a person. All 114 is even better. Two people can share this one: say here which half you take."
+  },
+  {
+    "title": "New language: Russian (Русский)",
+    "labels": [
+      "good first issue",
+      "language"
+    ],
+    "body": "The menu of the game has 114 lines. Translate them to Russian in the Workshop (tab *Language*, *Start empty*, code `ru`).\n\nFor native or very good speakers, please. Machine translations are not merged, because players notice.\n\n**It is done when:** at least 57 lines are translated and it sounds like a person. All 114 is even better. Two people can share this one: say here which half you take."
+  },
+  {
+    "title": "New language: Ukrainian (Українська)",
+    "labels": [
+      "good first issue",
+      "language"
+    ],
+    "body": "The menu of the game has 114 lines. Translate them to Ukrainian in the Workshop (tab *Language*, *Start empty*, code `uk`).\n\nFor native or very good speakers, please. Machine translations are not merged, because players notice.\n\n**It is done when:** at least 57 lines are translated and it sounds like a person. All 114 is even better. Two people can share this one: say here which half you take."
+  },
+  {
+    "title": "New language: Italian (Italiano)",
+    "labels": [
+      "good first issue",
+      "language"
+    ],
+    "body": "The menu of the game has 114 lines. Translate them to Italian in the Workshop (tab *Language*, *Start empty*, code `it`).\n\nFor native or very good speakers, please. Machine translations are not merged, because players notice.\n\n**It is done when:** at least 57 lines are translated and it sounds like a person. All 114 is even better. Two people can share this one: say here which half you take."
+  },
+  {
+    "title": "New language: Japanese (日本語)",
+    "labels": [
+      "good first issue",
+      "language"
+    ],
+    "body": "The menu of the game has 114 lines. Translate them to Japanese in the Workshop (tab *Language*, *Start empty*, code `ja`).\n\nFor native or very good speakers, please. Machine translations are not merged, because players notice.\n\n**It is done when:** at least 57 lines are translated and it sounds like a person. All 114 is even better. Two people can share this one: say here which half you take."
+  },
+  {
+    "title": "New language: Korean (한국어)",
+    "labels": [
+      "good first issue",
+      "language"
+    ],
+    "body": "The menu of the game has 114 lines. Translate them to Korean in the Workshop (tab *Language*, *Start empty*, code `ko`).\n\nFor native or very good speakers, please. Machine translations are not merged, because players notice.\n\n**It is done when:** at least 57 lines are translated and it sounds like a person. All 114 is even better. Two people can share this one: say here which half you take."
+  },
+  {
+    "title": "New language: Vietnamese (Tiếng Việt)",
+    "labels": [
+      "good first issue",
+      "language"
+    ],
+    "body": "The menu of the game has 114 lines. Translate them to Vietnamese in the Workshop (tab *Language*, *Start empty*, code `vi`).\n\nFor native or very good speakers, please. Machine translations are not merged, because players notice.\n\n**It is done when:** at least 57 lines are translated and it sounds like a person. All 114 is even better. Two people can share this one: say here which half you take."
+  },
+  {
+    "title": "Native speakers: read the menu in Spanish, Portuguese and French",
+    "labels": [
+      "good first issue",
+      "language"
+    ],
+    "body": "These translations were made with the help of AI, and a native speaker has not read all of them. Files: `es, pt, fr`.\n\nPick **one** language. Read all 114 lines in the Workshop and rewrite everything that sounds stiff or wrong. In your pull request, say what you changed and why.\n\nThree people can work on this, one for each language. Please say here which one you take."
+  },
+  {
+    "title": "Native speakers: read the menu in Chinese, Hindi and Bengali",
+    "labels": [
+      "good first issue",
+      "language"
+    ],
+    "body": "These translations were made with the help of AI, and a native speaker has not read all of them. Files: `zh, hi, bn`.\n\nPick **one** language. Read all 114 lines in the Workshop and rewrite everything that sounds stiff or wrong. In your pull request, say what you changed and why.\n\nThree people can work on this, one for each language. Please say here which one you take."
+  },
+  {
+    "title": "Native speakers: read the menu in Arabic, Indonesian and Turkish",
+    "labels": [
+      "good first issue",
+      "language"
+    ],
+    "body": "These translations were made with the help of AI, and a native speaker has not read all of them. Files: `ar, id, tr`.\n\nPick **one** language. Read all 114 lines in the Workshop and rewrite everything that sounds stiff or wrong. In your pull request, say what you changed and why.\n\nThree people can work on this, one for each language. Please say here which one you take."
+  },
+  {
+    "title": "Code: a new way to walk, \"ambush\"",
+    "labels": [
+      "good first issue",
+      "code"
+    ],
+    "body": "In `engine/moves.js` every move is one small function. Add `ambush`: it stands still in the dark until the player is close, then comes fast for a moment, then needs a rest.\n\n**It is done when:** `npm test` is green (the test checks that every move reaches a player who stands still) and one enemy uses it. The enemy can be a new one of yours.\n\nHint: keep timers in `m.mem`. Look at `rush` first."
+  },
+  {
+    "title": "Code: a new card action, \"pull\"",
+    "labels": [
+      "good first issue",
+      "code"
+    ],
+    "body": "In `engine/powers.js` an action is one small function. Add `pull`: it drags everybody near you closer together, so that one shadow hits them all.\n\n**It is done when:** it has a line in `ACTIONS_ABOUT` with sensible limits, `npm test` is green, and one card uses it.\n\nHint: it is almost `push`, but think about what happens to an enemy that is already very close."
+  },
+  {
+    "title": "Workshop: see the picture before while you draw",
+    "labels": [
+      "good first issue",
+      "code"
+    ],
+    "body": "When you paint the second picture of a walk, it helps to see the first one faintly behind it (animators call this onion skin). Add a button for it to the tools in the Workshop. The drawing happens in `drawGrid` in `workshop/app.js`.\n\n**It is done when:** the button works for enemies, does nothing for cards, and the ghost picture never ends up in the file."
+  },
+  {
+    "title": "Workshop: open a file from your computer",
+    "labels": [
+      "good first issue",
+      "code"
+    ],
+    "body": "The Workshop can copy a file, but it cannot open one. Add a button and drag and drop for `.json` files.\n\n**It is done when:** a card, an enemy and a language each open in the right tab, and a broken file gives a friendly message and changes nothing. `check` in `engine/rules.js` tells you what is wrong with a file."
+  }
+]

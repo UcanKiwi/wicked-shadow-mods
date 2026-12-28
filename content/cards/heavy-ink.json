@@ -1,0 +1,47 @@
+{
+  "kind": "card",
+  "id": "heavy-ink",
+  "name": "Heavy ink",
+  "by": "UcanKiwi",
+  "text": "Your shadow hits {22n}% harder, but you walk {4n}% slower",
+  "max": 4,
+  "powers": [
+    {
+      "what": "damage",
+      "percent": "22n"
+    },
+    {
+      "what": "speed",
+      "percent": "-4n"
+    }
+  ],
+  "color": "#6a3df0",
+  "icon": {
+    "pal": {
+      "k": "#0b0814",
+      "a": "#c08a5a",
+      "b": "#7a4f36",
+      "c": "#cfd8f4",
+      "d": "#7f86b8",
+      "v": "#5a28b0",
+      "u": "#231050",
+      "w": "#a86cff"
+    },
+    "rows": [
+      "......kkkk......",
+      "......kaak......",
+      "......kbbk......",
+      "....kkkkkkkk....",
+      "...kccccccddk...",
+      "..kcvvvvvvvvdk..",
+      "..kcvuuuuuuvdk..",
+      ".kcvuuuuuuuuvdk.",
+      ".kcvuuwuuuuuvdk.",
+      ".kcvuwuuuuuuvdk.",
+      ".kcvuuuuuuuuvdk.",
+      ".kccvuuuuuuvddk.",
+      "..kccvvvvvvddk..",
+      "...kkkkkkkkkk..."
+    ]
+  }
+}
