@@ -8,7 +8,7 @@ const BASE = typeof PACK === 'undefined' ? { enemies: [], cards: [], languages: 
 const TOOLS = { MOVES, english: BASE.english, STATS, TRIGGERS, ACTIONS, ACTIONS_ABOUT, amount };
 
 const EMPTY = {
-  enemy: () => ({ kind: 'enemy', id: 'my-enemy', name: 'My enemy', by: '', text: 'What does it do? Say it in one line.', hp: 4, speed: 30, hurt: 1, size: 7, xp: 2, from: 20, often: 1, moves: 'walk', pal: { k: '#0b0814', a: '#8e8aa0', b: '#57516e', e: '#ff5a4a' }, glow: 'e', fps: 6, walk: [Array(16).fill('.'.repeat(16)), Array(16).fill('.'.repeat(16))] }),
+  enemy: () => ({ kind: 'enemy', id: 'my-enemy', name: 'My enemy', by: '', text: 'What does it do? Say it in one line.', hp: 4, speed: 30, hurt: 1, size: 7, xp: 2, from: 20, often: 1, moves: 'walk', pal: { k: '#0b0814', a: '#8e8aa0', b: '#57516e', e: '#ff5a4a' }, glow: 'e', fps: 6, walk: [Array(16).fill('.'.repeat(16))] }),
   card: () => ({ kind: 'card', id: 'my-card', name: 'My card', by: '', text: 'Walk {6n}% faster', max: 4, powers: [{ what: 'speed', percent: '6n' }], color: '#14806a', icon: { pal: { k: '#0b0814', a: '#ffe08a', b: '#d99a2e' }, rows: Array(16).fill('.'.repeat(16)) } }),
   language: () => ({ kind: 'language', id: '', name: '', by: '', lines: {} }),
 };
@@ -241,7 +241,10 @@ function changed(save = true) {
   if (known && kind !== 'language' && known.by !== o.by) list.push(`This one was made by ${known.by}. Change the name and the picture to make it yours`);
   box.className = list.length ? 'bad' : 'good';
   box.textContent = '';
-  if (list.length) box.append(el('ul', {}, ...list.map(text => el('li', {}, text)))); else box.textContent = known ? 'Ready. This changes a file that is already there.' : 'Ready to send.';
+  if (list.length) box.append(el('ul', {}, ...list.map(text => el('li', {}, text)))); else {
+    box.textContent = known ? 'Ready. This changes a file that is already there.' : 'Ready to send.';
+    if (!store.get('sent')) box.append(' First time? ', el('a', { href: `https://github.com/${REPO}/fork`, target: '_blank', rel: 'noopener', textContent: 'Make your own copy on GitHub' }), ' (press "Create fork"), then come back here and press "Send to GitHub".');
+  }
   $('send').disabled = $('copy').disabled = list.length > 0;
   if (kind !== 'language') { drawLights(); putYard(check({ ...o, by: 'x' }, kind, TOOLS).length === 0); }
   if (save && !loading) store.set('draft.' + kind, JSON.stringify(it)); // an example you only look at does not replace your draft
@@ -262,10 +265,10 @@ $('copy').onclick = async () => { const ok = await toClipboard(asText(file())); 
 $('send').onclick = async () => {
   const o = file(), text = asText(o), folder = `content/${FOLDER[kind]}`, there = BASE[FOLDER[kind]].some(v => v.id === o.id);
   const short = `https://github.com/${REPO}/${there ? `edit/main/${folder}/${o.id}.json` : `new/main/${folder}?filename=${o.id}.json`}`, long = `${short}&value=${encodeURIComponent(text)}`;
-  if (!there && long.length < 7500) { window.open(long, '_blank', 'noopener'); $('state').textContent = 'GitHub is open in a new tab. Press "Propose new file" there, then "Create pull request".'; return; }
+  if (!there && long.length < 7500) { window.open(long, '_blank', 'noopener'); $('state').textContent = 'GitHub is open in a new tab. Press "Commit changes", "Propose changes", then "Create pull request" twice. It is only sent after the last one.'; store.set('sent', '1'); return; }
   const ok = await toClipboard(text);
   window.open(short, '_blank', 'noopener');
-  $('state').textContent = ok ? `Your file is copied. ${there ? 'Replace everything in' : 'Paste it into'} the big box on GitHub, then press "Propose".` : 'Copy did not work here. Press "Copy file", then paste it on GitHub.';
+  $('state').textContent = ok ? `Your file is copied. ${there ? 'Replace everything in' : 'Paste it into'} the big box on GitHub, then press "Commit changes", "Propose changes" and "Create pull request" twice.` : 'Copy did not work here. Press "Copy file", then paste it on GitHub.';
 };
 $('by').value = store.get('by') || '';
 $('by').oninput = () => { store.set('by', $('by').value.trim()); changed(); };

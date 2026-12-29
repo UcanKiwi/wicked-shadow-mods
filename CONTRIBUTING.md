@@ -6,9 +6,10 @@
 2. Start from one of the examples, or start empty.
 3. Change it. The four pictures on the right show how an enemy looks in the dark and in the light. Press *Try it* to fight it.
 4. Write your GitHub name at the bottom. The red list tells you what is still missing.
-5. Press **Send to GitHub**. GitHub asks you to log in and makes a copy of this project for you (a "fork").
-6. Is the big text box on GitHub empty? Then your file was too long for the link, as every translation is. It is already copied, so click into the box and paste it with Ctrl + V (Cmd + V on a Mac).
-7. Press the green button to propose the file, then *Create pull request*. The words on the buttons can differ a little.
+5. The first time only: [make your own copy of this project](https://github.com/UcanKiwi/wicked-shadow-mods/fork) (a "fork"). Log in to GitHub, press *Create fork*, then come back to the Workshop. This is normal, everybody works in their own copy.
+6. Press **Send to GitHub**.
+7. Is the big text box on GitHub empty? Then your file was too long for the link, as every translation is. It is already copied, so click into the box and paste it with Ctrl + V (Cmd + V on a Mac).
+8. Press *Commit changes*, then *Propose changes*, then *Create pull request*, and once more *Create pull request* on the next page. Your work is only sent after the last one. The words on the buttons can differ a little.
 
 That is all. If it is your first time here, the check waits until the owner has started it, so do not worry when nothing happens at first. After that a person looks at it.
 

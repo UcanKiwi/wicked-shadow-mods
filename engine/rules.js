@@ -20,6 +20,7 @@ function checkPicture(name, frames, pal, sides, say) {
   });
   if (unknown.size) say(`${name} uses ${[...unknown].map(c => `"${c}"`).join(', ')}, but pal has no colour for it`);
   if (frames.every(rows => rows.every(row => /^\.*$/.test(row)))) say(`${name} is empty. Paint something first`);
+  else frames.forEach((rows, i) => { if (rows.every(row => /^\.*$/.test(row))) say(`${name}, picture ${i + 1} is empty, so it would blink. Paint it or remove it`); });
 }
 
 function checkPal(pal, say) {
